@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Md. Habibur Rahman | CSE Graduate & Research Enthusiast</title>
+
+  <meta
+    name="description"
+    content="Portfolio of Md. Habibur Rahman — CSE graduate, software developer, machine learning and research enthusiast."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #050816;
+      --card: rgba(255, 255, 255, 0.07);
+      --card-strong: rgba(255, 255, 255, 0.12);
+      --text: #f5f7fb;
+      --muted: #aeb9cc;
+      --brand: #38bdf8;
+      --brand-2: #7c3aed;
+      --accent: #22c55e;
+      --line: rgba(255, 255, 255, 0.13);
+      --shadow: 0 28px 90px rgba(0, 0, 0, 0.42);
+      --radius: 26px;
+      --max: 1140px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(circle at 8% 6%, rgba(56, 189, 248, 0.18), transparent 30%),
+        radial-gradient(circle at 88% 8%, rgba(124, 58, 237, 0.22), transparent 32%),
+        radial-gradient(circle at 50% 100%, rgba(34, 197, 94, 0.08), transparent 35%),
+        linear-gradient(180deg, #050816 0%, #071226 46%, #050816 100%);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 17, 31, 0.78);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-mark {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      padding: 1.5px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #38bdf8 0%, #7c3aed 100%);
+      box-shadow:
+        0 14px 32px rgba(56, 189, 248, 0.22),
+        0 8px 24px rgba(124, 58, 237, 0.18);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .logo-mark::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(124, 58, 237, 0.35));
+      filter: blur(18px);
+      opacity: 0.55;
+      z-index: -1;
+    }
+
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #081122 0%, #0d1830 100%);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: -0.06em;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .logo-text {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      transition: color 0.25s ease;
+    }
+
+    .logo-text .dot {
+      color: var(--brand);
+    }
+
+    .logo:hover .logo-mark {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow:
+        0 18px 40px rgba(56, 189, 248, 0.28),
+        0 10px 30px rgba(124, 58, 237, 0.24);
+    }
+
+    .logo:hover .logo-text {
+      color: #ffffff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease, background 0.2s ease, border 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 18px 45px rgba(56, 189, 248, 0.18);
+    }
+
+    .hero {
+      padding: 92px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.11);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #b8ecff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 7vw, 5.65rem);
+      line-height: 0.97;
+      letter-spacing: -0.07em;
+      margin-bottom: 24px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 0%, #8be4ff 42%, #bda7ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .quick-info {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .info-card strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .info-card span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .profile-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.055));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 32px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      inset: -80px -80px auto auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.35), transparent 70%);
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .profile-card::after {
+      content: "Available for Research & Software Roles";
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      max-width: 170px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #dfffea;
+      background: rgba(34, 197, 94, 0.13);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      text-align: center;
+    }
+
+    .avatar {
+      width: 164px;
+      height: 164px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      padding: 4px;
+      margin-bottom: 22px;
+      position: relative;
+      box-shadow: 0 18px 48px rgba(56, 189, 248, 0.2);
+      transform: rotate(-2deg);
+      overflow: hidden;
+    }
+
+    .photo-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 28px;
+      transform: rotate(2deg);
+      border: 4px solid #0b1728;
+    }
+
+    .profile-card h2 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+
+    .profile-card p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      word-break: break-word;
+      transition: transform 0.2s ease, background 0.2s ease, border 0.2s ease, color 0.2s ease;
+    }
+
+    .contact-item:hover {
+      transform: translateY(-2px);
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--text);
+    }
+
+    .contact-item svg {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      fill: var(--brand);
+    }
+
+    .contact-item span {
+      display: inline-block;
+      line-height: 1.35;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
+
+    .label {
+      color: var(--brand);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+
+    h2.section-title {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.06;
+      letter-spacing: -0.055em;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+    }
+
+    .section-divider {
+      width: 72px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--brand), var(--brand-2));
+      margin-top: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card,
+    .timeline-item {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.055));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: transform 0.22s ease, background 0.22s ease, border 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.16);
+    }
+
+    .card:hover,
+    .timeline-item:hover {
+      transform: translateY(-6px);
+      background: var(--card-strong);
+      border-color: rgba(56, 189, 248, 0.3);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
+    }
+
+    .card h3,
+    .timeline-item h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .card p,
+    .card li,
+    .timeline-item p,
+    .timeline-item li {
+      color: var(--muted);
+    }
+
+    .timeline-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .time {
+      color: var(--brand);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      color: #c2efff;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .project-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(139, 92, 246, 0.22));
+      font-size: 1.45rem;
+      margin-bottom: 2px;
+    }
+
+    .project-subtitle {
+      font-size: 1.45rem;
+      margin: 34px 0 18px;
+      color: var(--text);
+      letter-spacing: -0.03em;
+    }
+
+    .uiux-title {
+      margin-top: 54px;
+    }
+
+    .research-card {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.13), rgba(139, 92, 246, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    .skill-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill {
+      padding: 12px 15px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      color: #dce9fb;
+      font-weight: 800;
+    }
+
+    .hobby-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .book-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .book-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--muted);
+    }
+
+    .book-item span {
+      font-size: 1.15rem;
+    }
+
+    .book-item strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .book-item small {
+      color: var(--muted);
+    }
+
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .photo-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.06);
+      min-height: 190px;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.06);
+      filter: brightness(1.08);
+    }
+
+    .photo-caption {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: rgba(5, 8, 22, 0.72);
+      backdrop-filter: blur(10px);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .social-icons {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #dfe8f7;
+      transition: transform 0.25s ease, background 0.25s ease, border 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .icon-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-4px);
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 16px 35px rgba(56, 189, 248, 0.22);
+    }
+
+    .footer {
+      padding: 46px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .hobby-layout,
+      .photo-gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-info {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 64px;
+      }
+
+      .timeline-top {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .profile-card::after {
+        position: static;
+        display: inline-block;
+        margin-bottom: 18px;
+      }
+
+      .logo-mark {
+        width: 50px;
+        height: 50px;
+        border-radius: 18px;
+      }
+
+      .logo-inner {
+        border-radius: 16px;
+        font-size: 1.05rem;
+      }
+
+      .logo-text {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="logo" aria-label="Md. Habibur Rahman">
+        <span class="logo-mark">
+          <span class="logo-inner">HR</span>
+        </span>
+        <span class="logo-text">Habibur<span class="dot">.</span></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#research">Research</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#hobbies">Hobbies</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <a class="btn" href="mailto:habibur7779@gmail.com">Hire / Collaborate</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <h1>
+            Md. Habibur
+            <span class="gradient-text">Rahman</span>
+          </h1>
+
+          <p>
+            A Computer Science and Engineering graduate focused on machine learning,
+            software engineering, data analysis, and research-driven problem solving.
+            I enjoy building practical systems that connect real-world problems with technology.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View My Work</a>
+            <a class="btn" href="https://scholar.google.com/citations?user=Td3hz9UAAAAJ&hl=en">Research Profile</a>
+            <a class="btn" href="mailto:habibur7779@gmail.com">Contact Me</a>
+
+            <a class="btn" href="MD. Habibur Rahman .pdf" download>Download CV</a>
+          </div>
+
+          <div class="quick-info">
+            <div class="info-card">
+              <strong>5+</strong>
+              <span>Academic & practical projects</span>
+            </div>
+
+            <div class="info-card">
+              <strong>IEEE</strong>
+              <span>Published research author and member</span>
+            </div>
+
+            <div class="info-card">
+              <strong>CSE</strong>
+              <span>United International University</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="profile-card">
+          <div class="avatar photo-avatar">
+            <img src="Me.jpeg" alt="Md. Habibur Rahman" />
+          </div>
+
+          <h2>Md. Habibur Rahman</h2>
+          <p>CSE Graduate • Research Enthusiast • Software Developer</p>
+
+          <div class="contact-list">
+            <a class="contact-item" href="mailto:habibur7779@gmail.com" aria-label="Send email to Habibur">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/>
+              </svg>
+              <span>habibur7779@gmail.com</span>
+            </a>
+
+            <a class="contact-item" href="https://github.com/habibur2694" target="_blank" rel="noopener" aria-label="Visit Habibur's GitHub profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 .1.7 2.8 3.5 2 .1-.7.4-1.2.7-1.5-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.8 5.6 18.8 6 18.8 6c.6 1.6.2 2.9.1 3.2.7.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/>
+              </svg>
+              <span>github.com/habibur2694</span>
+            </a>
+
+            <a class="contact-item" href="https://www.linkedin.com/in/habibur2694/" target="_blank" rel="noopener" aria-label="Visit Habibur's LinkedIn profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.3 8.2h4.4V23H.3V8.2Zm7.1 0h4.2v2h.1c.6-1.1 2-2.3 4.2-2.3 4.5 0 5.3 3 5.3 6.8V23h-4.4v-7.3c0-1.7 0-4-2.4-4s-2.8 1.9-2.8 3.8V23H7.4V8.2Z"/>
+              </svg>
+              <span>linkedin.com/in/habibur2694</span>
+            </a>
+
+            <a class="contact-item" href="https://www.google.com/maps/search/?api=1&query=Dhaka%2C%20Bangladesh" target="_blank" rel="noopener" aria-label="Open location in Google Maps">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/>
+              </svg>
+              <span>Dhaka, Bangladesh</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="label">About Me</div>
+          <h2 class="section-title">Building reliable software with a research mindset.</h2>
+          <p class="section-desc">
+            I am a CSE graduate and research enthusiast with practical experience in web development,
+            machine learning, data analysis, and academic research. I focus on learning deeply,
+            building useful systems, and turning ideas into real-world solutions.
+          </p>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Software Development</h3>
+            <p>
+              Experience with PHP, JavaScript, Python, Java, C/C++, HTML, CSS,
+              Django, Flask, MySQL, and PostgreSQL.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Machine Learning</h3>
+            <p>
+              Interested in predictive modeling, data analysis, and applying machine learning
+              algorithms to real-world problems.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Research Focus</h3>
+            <p>
+              Research interest includes sustainable agriculture, crop price forecasting,
+              data science, and applied AI.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-head">
+          <div class="label">Education</div>
+          <h2 class="section-title">Academic foundation in computer science.</h2>
+          <p class="section-desc">
+            My academic foundation is in Computer Science and Engineering, with a focus on software development,
+            machine learning, data analysis, and research-based problem solving.
+          </p>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <h3>BSc in Computer Science & Engineering</h3>
+              <span class="time">2020 — 2025</span>
+            </div>
+            <p><strong>United International University</strong>, Dhaka, Bangladesh</p>
+            <p>
+              Thesis: Predicting Crop Prices using Machine Learning Algorithms for Sustainable Agriculture
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <h3>Higher Secondary School Certificate</h3>
+              <span class="time">2017 — 2019</span>
+            </div>
+            <p><strong>National Public College</strong></p>
+            <p>Science background with preparation for engineering and computer science studies.</p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <h3>Secondary School Certificate</h3>
+              <span class="time">2011 — 2017</span>
+            </div>
+            <p><strong>Char Girish Union M. Munsur Ali Jatio High School</strong></p>
+            <p>Completed secondary education with a science background.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div class="label">Experience</div>
+          <h2 class="section-title">Research, training, and leadership experience.</h2>
+          <p class="section-desc">
+            Practical experience in research learning, technical training, communication leadership,
+            and collaborative work.
+          </p>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <h3>Research Internship Program</h3>
+              <span class="time">2025</span>
+            </div>
+            <p><strong>Center for Bio Health Research, Bangladesh</strong></p>
+            <ul>
+              <li>Worked in a research-oriented learning environment.</li>
+              <li>Strengthened skills in research writing, analysis, and academic documentation.</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <h3>Head of Media Communication</h3>
+              <span class="time">UIU APP Forum</span>
+            </div>
+            <p><strong>United International University</strong></p>
+            <ul>
+              <li>Led media planning and communication activities.</li>
+              <li>Managed content development and public relations support.</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <h3>Computer Trainer</h3>
+              <span class="time">2016 — 2017</span>
+            </div>
+            <p><strong>Akhter Classical Computer</strong></p>
+            <ul>
+              <li>Developed training materials and supported learners.</li>
+              <li>Assessed learning needs and provided progress feedback.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="research">
+      <div class="container">
+        <div class="section-head">
+          <div class="label">Research</div>
+          <h2 class="section-title">Research-driven learning and publication.</h2>
+          <p class="section-desc">
+            My academic research focuses on machine learning for sustainable agriculture,
+            crop price forecasting, and data-supported decision making.
+          </p>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="card research-card">
+          <h3>Predicting Crop Prices using Machine Learning Algorithms for Sustainable Agriculture</h3>
+          <p>
+            Published at IEEE Region 10 Symposium, TENSYMP 2024. The research explores
+            machine learning models for forecasting crop prices and supporting better
+            agricultural decision-making.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Machine Learning</span>
+            <span class="tag">Data Analysis</span>
+            <span class="tag">Sustainable Agriculture</span>
+            <span class="tag">Predictive Modeling</span>
+            <span class="tag">IEEE TENSYMP 2024</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div class="label">Skills</div>
+          <h2 class="section-title">Technical skills and tools.</h2>
+          <p class="section-desc">
+            A practical skill set for software development, research, data analysis,
+            UI/UX, and web-based systems.
+          </p>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Programming & Web</h3>
+            <div class="skill-cloud">
+              <span class="skill">Python</span>
+               <span class="skill">R</span>
+              <span class="skill">JavaScript</span>
+              <span class="skill">PHP</span>
+              <span class="skill">Java</span>
+              <span class="skill">C</span>
+              <span class="skill">C++</span>
+              <span class="skill">HTML</span>
+              <span class="skill">CSS</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Frameworks, Database & Tools</h3>
+            <div class="skill-cloud">
+              <span class="skill">Django</span>
+              <span class="skill">Flask</span>
+              <span class="skill">MySQL</span>
+              <span class="skill">PostgreSQL</span>
+              <span class="skill">Git</span>
+              <span class="skill">GitHub</span>
+              <span class="skill">Postman</span>
+              <span class="skill">LaTeX</span>
+              <span class="skill">Figma</span>
+              <span class="skill">Canva</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="label">Projects</div>
+          <h2 class="section-title">Selected academic and practical projects.</h2>
+          <p class="section-desc">
+            Projects that highlight my interest in web platforms, machine learning systems,
+            dashboards, IoT-based solutions, and user-centered design.
+          </p>
+          <div class="section-divider"></div>
+        </div>
+
+        <h3 class="project-subtitle">Web & Machine Learning Projects</h3>
+
+        <div class="grid-3">
+          <article class="card project-card">
+            <div class="project-icon">☕</div>
+            <h3>UIUeCaffe</h3>
+            <p>
+              A convenient ordering platform for UIU that allows users to place orders
+              from campus counters and locations.
+            </p>
+            <div class="tags">
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-icon">🏠</div>
+            <h3>House Price Prediction</h3>
+            <p>
+              A web-based machine learning application where users can predict house
+              prices using a trained model.
+            </p>
+            <div class="tags">
+              <span class="tag">Flask</span>
+              <span class="tag">Machine Learning</span>
+              <span class="tag">HTML/CSS</span>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-icon">🗑️</div>
+            <h3>Bin Automator</h3>
+            <p>
+              An IoT-based waste management system using Arduino Uno and ESP32
+              to separate waste and monitor bin levels.
+            </p>
+            <div class="tags">
+              <span class="tag">Arduino</span>
+              <span class="tag">ESP32</span>
+              <span class="tag">IoT</span>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-icon">📰</div>
+            <h3>UIUNewsBox</h3>
+            <p>
+              A campus news and club activity platform for posting comments and
+              staying updated with UIU activities.
+            </p>
+            <div class="tags">
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Web</span>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-icon">📈</div>
+            <h3>Poultry Market Price Monitoring</h3>
+            <p>
+              A dashboard-based system for monitoring poultry prices, regional
+              comparisons, alerts, and market trends.
+            </p>
+            <div class="tags">
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Chart.js</span>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="project-subtitle uiux-title">UI/UX Projects</h3>
+
+        <div class="grid-3">
+          <article class="card project-card">
+            <div class="project-icon">🎨</div>
+            <h3>Mobile App UI Design</h3>
+            <p>
+              A clean and user-friendly mobile app interface focused on modern layout,
+              visual hierarchy, and smooth user experience.
+            </p>
+            <div class="tags">
+              <span class="tag">Figma</span>
+              <span class="tag">UI Design</span>
+              <span class="tag">UX Research</span>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-icon">🧩</div>
+            <h3>Website Landing Page Design</h3>
+            <p>
+              A responsive landing page concept designed with strong visual structure,
+              clear call-to-action, and user-focused navigation.
+            </p>
+            <div class="tags">
+              <span class="tag">Figma</span>
+              <span class="tag">Wireframe</span>
+              <span class="tag">Prototype</span>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-icon">📱</div>
+            <h3>Dashboard UI Concept</h3>
+            <p>
+              A dashboard interface concept for presenting data clearly through cards,
+              charts, filters, and clean information architecture.
+            </p>
+            <div class="tags">
+              <span class="tag">UI/UX</span>
+              <span class="tag">Dashboard</span>
+              <span class="tag">Canva</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="hobbies">
+      <div class="container">
+        <div class="section-head">
+          <div class="label">Hobbies & Interests</div>
+          <h2 class="section-title">Books, photography, and creative observation.</h2>
+          <p class="section-desc">
+            Beyond software development and research, I enjoy reading books and photography.
+            These interests help me improve my thinking, creativity, observation, and communication.
+          </p>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="hobby-layout">
+          <div class="card">
+            <div class="project-icon">📚</div>
+            <h3>Reading Books</h3>
+            <p>
+              I enjoy reading books to improve my knowledge, critical thinking,
+              communication, and personal growth.
+            </p>
+
+            <div class="book-list">
+              <div class="book-item">
+                <span>📖</span>
+                <div>
+                  <strong>Atomic Habits</strong>
+                  <small>James Clear</small>
+                </div>
+              </div>
+
+              <div class="book-item">
+                <span>📖</span>
+                <div>
+                  <strong>STEALL LIKE AN ARTIST</strong>
+                  <small>Austin Kleon</small>
+                </div>
+              </div>
+
+              <div class="book-item">
+                <span>📖</span>
+                <div>
+                  <strong>The ALEHEMIST</strong>
+                  <small>Paulo Coelho</small>
+                </div>
+              </div>
+
+              <div class="book-item">
+                <span>📖</span>
+                <div>
+                  <strong>Before your memory fades</strong>
+                  <small>Toshikazu Kawaguchi</small>
+                </div>
+              </div>
+
+              <div class="book-item">
+                <span>📖</span>
+                <div>
+                  <strong>Think and Grow Rich</strong>
+                  <small>Napoleon Hill</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="project-icon">📷</div>
+            <h3>Photography</h3>
+            <p>
+              Photography is one of my creative hobbies. I enjoy capturing meaningful moments,
+              natural scenes, and details from everyday life.
+            </p>
+
+            <div class="photo-gallery">
+              <div class="photo-card">
+                <img src="photo-1.jpg" alt="Photography by Md. Habibur Rahman" />
+                <div class="photo-caption">Nature Moment</div>
+              </div>
+
+              <div class="photo-card">
+                <img src="photo-2.jpg" alt="Photography by Md. Habibur Rahman" />
+                <div class="photo-caption">Urban View</div>
+              </div>
+
+              <div class="photo-card">
+                <img src="photo-3.jpg" alt="Photography by Md. Habibur Rahman" />
+                <div class="photo-caption">Creative Shot</div>
+              </div>
+
+              <div class="photo-card">
+                <img src="photo-4.jpg" alt="Photography by Md. Habibur Rahman" />
+                <div class="photo-caption">Everyday Frame</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="card">
+          <div class="section-head" style="margin-bottom: 22px;">
+            <div class="label">Contact</div>
+            <h2 class="section-title">Let’s build something impactful.</h2>
+            <p class="section-desc">
+              I am open to research collaboration, internship opportunities,
+              software development roles, and machine learning focused projects.
+            </p>
+            <div class="section-divider"></div>
+          </div>
+
+          <div class="social-icons">
+            <a class="icon-btn" href="mailto:habibur7779@gmail.com" aria-label="Send Email" title="Email">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/>
+              </svg>
+            </a>
+
+            <a class="icon-btn" href="https://github.com/habibur2694" target="_blank" rel="noopener" aria-label="GitHub Profile" title="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 .1.7 2.8 3.5 2 .1-.7.4-1.2.7-1.5-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.8 5.6 18.8 6 18.8 6c.6 1.6.2 2.9.1 3.2.7.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/>
+              </svg>
+            </a>
+
+            <a class="icon-btn" href="https://www.linkedin.com/in/habibur2694/" target="_blank" rel="noopener" aria-label="LinkedIn Profile" title="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.3 8.2h4.4V23H.3V8.2Zm7.1 0h4.2v2h.1c.6-1.1 2-2.3 4.2-2.3 4.5 0 5.3 3 5.3 6.8V23h-4.4v-7.3c0-1.7 0-4-2.4-4s-2.8 1.9-2.8 3.8V23H7.4V8.2Z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">
+        <span class="logo-mark">
+          <span class="logo-inner">HR</span>
+        </span>
+        <span class="logo-text">Md. Habibur Rahman</span>
+      </div>
+
+      <p>© <span id="year"></span> Md. Habibur Rahman</p>
+    </div>
+  </footer>
+
+  <script>
+    const yearElement = document.getElementById("year");
+
+    if (yearElement) {
+      yearElement.textContent = new Date().getFullYear();
+    }
+  </script>
+</body>
+</html>
