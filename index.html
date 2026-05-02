@@ -104,6 +104,7 @@
       display: inline-flex;
       align-items: center;
       gap: 14px;
+      flex-shrink: 0;
     }
 
     .logo-mark {
@@ -117,6 +118,7 @@
         0 14px 32px rgba(56, 189, 248, 0.22),
         0 8px 24px rgba(124, 58, 237, 0.18);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
+      flex-shrink: 0;
     }
 
     .logo-mark::before {
@@ -151,6 +153,7 @@
       letter-spacing: -0.04em;
       color: var(--text);
       transition: color 0.25s ease;
+      white-space: nowrap;
     }
 
     .logo-text .dot {
@@ -178,10 +181,37 @@
 
     .nav-links a {
       transition: 0.2s ease;
+      white-space: nowrap;
     }
 
     .nav-links a:hover {
       color: var(--text);
+    }
+
+    .nav-toggle {
+      display: none;
+    }
+
+    .hamburger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.07);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .hamburger span {
+      width: 20px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--text);
     }
 
     .btn {
@@ -196,6 +226,7 @@
       background: rgba(255, 255, 255, 0.08);
       transition: transform 0.2s ease, background 0.2s ease, border 0.2s ease;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn:hover {
@@ -687,7 +718,76 @@
       margin-bottom: 12px;
     }
 
+    @media (max-width: 1100px) {
+      .nav-links {
+        gap: 12px;
+        font-size: 0.82rem;
+      }
+
+      .nav-cta {
+        padding: 10px 14px;
+        font-size: 0.86rem;
+      }
+
+      .hero-grid {
+        gap: 32px;
+      }
+
+      h1 {
+        font-size: clamp(2.6rem, 6vw, 4.8rem);
+      }
+    }
+
     @media (max-width: 900px) {
+      .container {
+        width: min(100% - 28px, var(--max));
+      }
+
+      .nav-inner {
+        height: 72px;
+        position: relative;
+      }
+
+      .hamburger {
+        display: inline-flex;
+        order: 3;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 14px;
+        border-radius: 22px;
+        background: rgba(7, 17, 31, 0.96);
+        border: 1px solid var(--line);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav-links a {
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .nav-toggle:checked ~ .nav-links {
+        display: flex;
+      }
+
+      .hero {
+        padding: 56px 0 54px;
+      }
+
       .hero-grid,
       .grid-2,
       .grid-3,
@@ -696,16 +796,69 @@
         grid-template-columns: 1fr;
       }
 
+      .hero-grid {
+        gap: 28px;
+      }
+
+      h1 {
+        font-size: clamp(2.45rem, 12vw, 4rem);
+        letter-spacing: -0.06em;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
       .quick-info {
         grid-template-columns: 1fr;
       }
 
-      .nav-links {
-        display: none;
+      .profile-card {
+        padding: 22px;
       }
 
-      .hero {
-        padding-top: 64px;
+      .profile-card::after {
+        position: static;
+        display: inline-block;
+        margin-bottom: 18px;
+      }
+
+      .avatar {
+        width: 142px;
+        height: 142px;
+        border-radius: 28px;
+      }
+
+      .photo-avatar img {
+        border-radius: 24px;
+      }
+
+      section {
+        padding: 54px 0;
+      }
+
+      h2.section-title {
+        font-size: clamp(1.8rem, 9vw, 2.55rem);
+      }
+
+      .section-head {
+        margin-bottom: 24px;
+      }
+
+      .card,
+      .timeline-item {
+        padding: 22px;
+        border-radius: 22px;
       }
 
       .timeline-top {
@@ -713,10 +866,20 @@
         gap: 4px;
       }
 
-      .profile-card::after {
-        position: static;
-        display: inline-block;
-        margin-bottom: 18px;
+      .time {
+        white-space: normal;
+      }
+
+      .contact-item {
+        align-items: flex-start;
+      }
+
+      .photo-card img {
+        height: 210px;
+      }
+
+      .footer-brand {
+        flex-direction: column;
       }
 
       .logo-mark {
@@ -734,6 +897,72 @@
         display: none;
       }
     }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(100% - 22px, var(--max));
+      }
+
+      .nav-inner {
+        height: 66px;
+      }
+
+      .logo-mark {
+        width: 46px;
+        height: 46px;
+      }
+
+      .logo-inner {
+        font-size: 0.98rem;
+      }
+
+      .hamburger {
+        width: 42px;
+        height: 42px;
+      }
+
+      h1 {
+        font-size: clamp(2.25rem, 13vw, 3.25rem);
+      }
+
+      .eyebrow {
+        font-size: 0.76rem;
+        padding: 7px 11px;
+        flex-wrap: wrap;
+      }
+
+      .info-card strong {
+        font-size: 1.1rem;
+      }
+
+      .profile-card h2 {
+        font-size: 1.35rem;
+      }
+
+      .card h3,
+      .timeline-item h3 {
+        font-size: 1.12rem;
+      }
+
+      .skill {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+      }
+
+      .tag {
+        font-size: 0.78rem;
+      }
+
+      .photo-card img {
+        height: 190px;
+      }
+
+      .icon-btn {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+      }
+    }
   </style>
 </head>
 
@@ -747,6 +976,14 @@
         <span class="logo-text">Habibur<span class="dot">.</span></span>
       </a>
 
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+
+      <label for="nav-toggle" class="hamburger" aria-label="Open navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#education">Education</a>
@@ -758,7 +995,7 @@
         <a href="#contact">Contact</a>
       </div>
 
-      <a class="btn" href="mailto:habibur7779@gmail.com">Hire / Collaborate</a>
+      <a class="btn nav-cta" href="mailto:habibur7779@gmail.com">Hire / Collaborate</a>
     </div>
   </nav>
 
@@ -779,9 +1016,8 @@
 
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projects">View My Work</a>
-            <a class="btn" href="https://scholar.google.com/citations?user=Td3hz9UAAAAJ&hl=en">Research Profile</a>
+            <a class="btn" href="https://scholar.google.com/citations?user=Td3hz9UAAAAJ&hl=en" target="_blank" rel="noopener">Research Profile</a>
             <a class="btn" href="mailto:habibur7779@gmail.com">Contact Me</a>
-
             <a class="btn" href="MD. Habibur Rahman .pdf" download>Download CV</a>
           </div>
 
@@ -1030,7 +1266,7 @@
             <h3>Programming & Web</h3>
             <div class="skill-cloud">
               <span class="skill">Python</span>
-               <span class="skill">R</span>
+              <span class="skill">R</span>
               <span class="skill">JavaScript</span>
               <span class="skill">PHP</span>
               <span class="skill">Java</span>
@@ -1227,7 +1463,7 @@
               <div class="book-item">
                 <span>📖</span>
                 <div>
-                  <strong>STEALL LIKE AN ARTIST</strong>
+                  <strong>Steal Like an Artist</strong>
                   <small>Austin Kleon</small>
                 </div>
               </div>
@@ -1235,7 +1471,7 @@
               <div class="book-item">
                 <span>📖</span>
                 <div>
-                  <strong>The ALEHEMIST</strong>
+                  <strong>The Alchemist</strong>
                   <small>Paulo Coelho</small>
                 </div>
               </div>
@@ -1243,7 +1479,7 @@
               <div class="book-item">
                 <span>📖</span>
                 <div>
-                  <strong>Before your memory fades</strong>
+                  <strong>Before Your Memory Fades</strong>
                   <small>Toshikazu Kawaguchi</small>
                 </div>
               </div>
@@ -1291,43 +1527,43 @@
         </div>
       </div>
     </section>
+  </main>
 
-    <section id="contact">
-      <div class="container">
-        <div class="card">
-          <div class="section-head" style="margin-bottom: 22px;">
-            <div class="label">Contact</div>
-            <h2 class="section-title">Let’s build something impactful.</h2>
-            <p class="section-desc">
-              I am open to research collaboration, internship opportunities,
-              software development roles, and machine learning focused projects.
-            </p>
-            <div class="section-divider"></div>
-          </div>
+  <section id="contact">
+    <div class="container">
+      <div class="card">
+        <div class="section-head" style="margin-bottom: 22px;">
+          <div class="label">Contact</div>
+          <h2 class="section-title">Let’s build something impactful.</h2>
+          <p class="section-desc">
+            I am open to research collaboration, internship opportunities,
+            software development roles, and machine learning focused projects.
+          </p>
+          <div class="section-divider"></div>
+        </div>
 
-          <div class="social-icons">
-            <a class="icon-btn" href="mailto:habibur7779@gmail.com" aria-label="Send Email" title="Email">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/>
-              </svg>
-            </a>
+        <div class="social-icons">
+          <a class="icon-btn" href="mailto:habibur7779@gmail.com" aria-label="Send Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/>
+            </svg>
+          </a>
 
-            <a class="icon-btn" href="https://github.com/habibur2694" target="_blank" rel="noopener" aria-label="GitHub Profile" title="GitHub">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 .1.7 2.8 3.5 2 .1-.7.4-1.2.7-1.5-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.8 5.6 18.8 6 18.8 6c.6 1.6.2 2.9.1 3.2.7.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/>
-              </svg>
-            </a>
+          <a class="icon-btn" href="https://github.com/habibur2694" target="_blank" rel="noopener" aria-label="GitHub Profile" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 .1.7 2.8 3.5 2 .1-.7.4-1.2.7-1.5-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.8 5.6 18.8 6 18.8 6c.6 1.6.2 2.9.1 3.2.7.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/>
+            </svg>
+          </a>
 
-            <a class="icon-btn" href="https://www.linkedin.com/in/habibur2694/" target="_blank" rel="noopener" aria-label="LinkedIn Profile" title="LinkedIn">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.3 8.2h4.4V23H.3V8.2Zm7.1 0h4.2v2h.1c.6-1.1 2-2.3 4.2-2.3 4.5 0 5.3 3 5.3 6.8V23h-4.4v-7.3c0-1.7 0-4-2.4-4s-2.8 1.9-2.8 3.8V23H7.4V8.2Z"/>
-              </svg>
-            </a>
-          </div>
+          <a class="icon-btn" href="https://www.linkedin.com/in/habibur2694/" target="_blank" rel="noopener" aria-label="LinkedIn Profile" title="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.3 8.2h4.4V23H.3V8.2Zm7.1 0h4.2v2h.1c.6-1.1 2-2.3 4.2-2.3 4.5 0 5.3 3 5.3 6.8V23h-4.4v-7.3c0-1.7 0-4-2.4-4s-2.8 1.9-2.8 3.8V23H7.4V8.2Z"/>
+            </svg>
+          </a>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
   <footer class="footer">
     <div class="container">
